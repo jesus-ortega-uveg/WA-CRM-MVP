@@ -1,0 +1,37 @@
+export '../../../flutter_flow/lat_lng.dart';
+export 'package:supabase_flutter/supabase_flutter.dart' hide Provider;
+
+export '../supabase.dart';
+export 'row.dart';
+export 'table.dart';
+
+export 'tables/whatsapp_contact.dart';
+export 'tables/bot_botactivity.dart';
+export 'tables/auth_group.dart';
+export 'tables/whatsapp_whapichannel.dart';
+export 'tables/user_profile_userprofile.dart';
+export 'tables/whapi_messages.dart';
+export 'tables/auth_user_groups.dart';
+export 'tables/whapi_channels.dart';
+export 'tables/auth_user_user_permissions.dart';
+export 'tables/whatsapp_whapicontact.dart';
+export 'tables/whatsapp_whapinotification.dart';
+export 'tables/django_migrations.dart';
+export 'tables/auth_group_permissions.dart';
+export 'tables/django_session.dart';
+export 'tables/whapi_contacts.dart';
+export 'tables/whatsapp_contact_status.dart';
+export 'tables/whatsapp_whapimessage.dart';
+export 'tables/auth_user.dart';
+export 'tables/potential_clients.dart';
+export 'tables/auth_permission.dart';
+export 'tables/documents.dart';
+export 'tables/whatsapp_message.dart';
+export 'tables/n8n_chat_histories.dart';
+export 'tables/whatsapp_channel.dart';
+export 'tables/user_profile.dart';
+export 'tables/django_content_type.dart';
+export 'tables/whapi_rag_memory.dart';
+export 'tables/django_admin_log.dart';
+export 'tables/whatsapp_whapicontactnotification.dart';
+export 'tables/whatsapp_channel_status.dart';
