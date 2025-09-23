@@ -1,0 +1,473 @@
+{
+	"info": {
+		"_postman_id": "ab5dc27a-3ab9-4481-91f2-894940cda9a6",
+		"name": "CRM WhatsApp",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11933310",
+		"_collection_link": "https://grey-flare-955470.postman.co/workspace/My-Workspace~a3da7847-d7c2-4b24-8821-2bcb2fcd1a59/collection/11933310-ab5dc27a-3ab9-4481-91f2-894940cda9a6?action=share&source=collection_link&creator=11933310"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.expect(pm.response.code).to.equal(200);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response has required fields\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData).to.have.all.keys('access_token', 'token_type', 'expires_in', 'refresh_token', 'user');",
+									"    ",
+									"    pm.expect(responseData.user).to.be.an('object');",
+									"    pm.expect(responseData.user).to.have.all.keys('id', 'aud', 'role', 'email', 'email_confirmed_at', 'phone', 'confirmed_at', 'last_sign_in_at', 'app_metadata', 'user_metadata', 'identities', 'created_at', 'updated_at', 'is_anonymous');",
+									"});",
+									"",
+									"",
+									"pm.test(\"Validate the user object structure and fields\", function () {",
+									"    const responseData = pm.response.json();",
+									"",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData.user).to.exist.and.to.be.an('object');",
+									"",
+									"    pm.expect(responseData.user).to.include.all.keys('id', 'aud', 'role', 'email', 'email_confirmed_at', 'phone', 'confirmed_at', 'last_sign_in_at', 'app_metadata', 'user_metadata', 'identities', 'created_at', 'updated_at', 'is_anonymous');",
+									"",
+									"    pm.expect(responseData.user.app_metadata).to.exist.and.to.be.an('object');",
+									"    pm.expect(responseData.user.app_metadata).to.include.all.keys('provider', 'providers');",
+									"",
+									"    pm.expect(responseData.user.user_metadata).to.exist.and.to.be.an('object');",
+									"    pm.expect(responseData.user.user_metadata).to.include.all.keys('email_verified');",
+									"",
+									"    pm.expect(responseData.user.identities).to.exist.and.to.be.an('array');",
+									"    responseData.user.identities.forEach(identity => {",
+									"        pm.expect(identity).to.be.an('object');",
+									"        pm.expect(identity).to.include.all.keys('identity_id', 'id', 'user_id', 'identity_data', 'provider', 'last_sign_in_at', 'created_at', 'updated_at', 'email');",
+									"",
+									"        pm.expect(identity.identity_data).to.exist.and.to.be.an('object');",
+									"        pm.expect(identity.identity_data).to.include.all.keys('email', 'email_verified', 'phone_verified', 'sub');",
+									"    });",
+									"});",
+									"",
+									"",
+									"pm.test(\"Expires_in must be a positive integer\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.have.property('expires_in').that.is.a('number').and.is.greaterThan(0);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response time is less than 200ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);",
+									"});",
+									"",
+									"let jsonData = pm.response.json();",
+									"if (jsonData.access_token) {",
+									"    pm.environment.set(\"access_token\", jsonData.access_token);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\"username\": \"{{email}}\",\n\"password\": \"{{password}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}auth/login/",
+							"host": [
+								"{{base_url}}auth"
+							],
+							"path": [
+								"login",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Access Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}auth/validate-token/",
+							"host": [
+								"{{base_url}}auth"
+							],
+							"path": [
+								"validate-token",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Whatsapp",
+			"item": [
+				{
+					"name": "Get Whatsapp channel",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/channel/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"channel",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Whatsapp contacts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/contacts/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"contacts",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Whatsapp messages",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/messages/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"messages",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Whatsapp Providers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/providers/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"providers",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "System",
+			"item": [
+				{
+					"name": "Check Documentation Access",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}api/documentation-access-check/",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"documentation-access-check",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Documentation Access Copy",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}api/info/",
+							"host": [
+								"{{base_url}}api"
+							],
+							"path": [
+								"info",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "WhatsApp Channel",
+			"item": [
+				{
+					"name": "Get WhatsApp Channels",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/channels/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"channels",
+								""
+							],
+							"query": [
+								{
+									"key": "channel_id",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "WhatsApp Channel",
+			"item": [
+				{
+					"name": "Get WhatsApp's status channels",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/channel-status/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"channel-status",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "WhatsApp Contact",
+			"item": [
+				{
+					"name": "Get WhasApp contacts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/contacts-model/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"contacts-model",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "WhatsApp Contact Status",
+			"item": [
+				{
+					"name": "Get WhatsApp contact status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}whatsapp/contact-status/",
+							"host": [
+								"{{base_url}}whatsapp"
+							],
+							"path": [
+								"contact-status",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
