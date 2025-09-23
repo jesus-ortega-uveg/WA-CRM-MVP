@@ -479,8 +479,7 @@ class _SideBarWidgetState extends State<SideBarWidget> {
                                 GoRouter.of(context).clearRedirectLocation();
 
                                 context.goNamedAuth(
-                                    AuthenticationWidget.routeName,
-                                    context.mounted);
+                                    LoginPageWidget.routeName, context.mounted);
                               },
                             ),
                           ),

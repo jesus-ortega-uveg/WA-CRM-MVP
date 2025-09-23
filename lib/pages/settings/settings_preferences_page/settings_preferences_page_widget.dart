@@ -1,6 +1,6 @@
 import '/components/layout/settings_side_menu/settings_side_menu_widget.dart';
 import '/components/layout/side_bar/side_bar_widget.dart';
-import '/components/settings_preferences_widget.dart';
+import '/components/settings/settings_preferences/settings_preferences_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -177,47 +177,50 @@ class _SettingsPreferencesPageWidgetState
                           ),
                         ],
                       ),
-                      Row(
-                        mainAxisSize: MainAxisSize.max,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (responsiveVisibility(
-                            context: context,
-                            phone: false,
-                            tablet: false,
-                            tabletLandscape: false,
-                          ))
-                            Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 20.0, 0.0, 0.0),
-                              child: wrapWithModel(
-                                model: _model.settingsSideMenuModel,
-                                updateCallback: () => safeSetState(() {}),
-                                child: SettingsSideMenuWidget(
-                                  onSelectSection: () async {},
-                                ),
-                              ),
-                            ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 24.0, 0.0),
-                              child: Container(
-                                height: MediaQuery.sizeOf(context).height * 0.8,
-                                decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  borderRadius: BorderRadius.circular(12.0),
-                                ),
+                      Padding(
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (responsiveVisibility(
+                              context: context,
+                              phone: false,
+                              tablet: false,
+                              tabletLandscape: false,
+                            ))
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 20.0, 0.0, 0.0),
                                 child: wrapWithModel(
-                                  model: _model.settingsPreferencesModel,
+                                  model: _model.settingsSideMenuModel,
                                   updateCallback: () => safeSetState(() {}),
-                                  child: SettingsPreferencesWidget(),
+                                  child: SettingsSideMenuWidget(
+                                    onSelectSection: () async {},
+                                  ),
+                                ),
+                              ),
+                            Expanded(
+                              child: Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 24.0, 0.0),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryBackground,
+                                    borderRadius: BorderRadius.circular(12.0),
+                                  ),
+                                  child: wrapWithModel(
+                                    model: _model.settingsPreferencesModel,
+                                    updateCallback: () => safeSetState(() {}),
+                                    child: SettingsPreferencesWidget(),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),

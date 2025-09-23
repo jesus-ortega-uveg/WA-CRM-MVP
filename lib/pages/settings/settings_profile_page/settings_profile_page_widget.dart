@@ -1,6 +1,6 @@
 import '/components/layout/settings_side_menu/settings_side_menu_widget.dart';
 import '/components/layout/side_bar/side_bar_widget.dart';
-import '/components/settings_profile_form_widget.dart';
+import '/components/settings/settings_profile_form/settings_profile_form_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -177,50 +177,53 @@ class _SettingsProfilePageWidgetState extends State<SettingsProfilePageWidget> {
                           ),
                         ],
                       ),
-                      Row(
-                        mainAxisSize: MainAxisSize.max,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (responsiveVisibility(
-                            context: context,
-                            phone: false,
-                            tablet: false,
-                            tabletLandscape: false,
-                          ))
-                            Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 20.0, 0.0, 0.0),
-                              child: wrapWithModel(
-                                model: _model.settingsSideMenuModel,
-                                updateCallback: () => safeSetState(() {}),
-                                child: SettingsSideMenuWidget(
-                                  onSelectSection: () async {
-                                    context.pushNamed(
-                                        SettingsPreferencesPageWidget
-                                            .routeName);
-                                  },
-                                ),
-                              ),
-                            ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 24.0, 0.0),
-                              child: Container(
-                                height: MediaQuery.sizeOf(context).height * 0.8,
-                                decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                ),
+                      Padding(
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (responsiveVisibility(
+                              context: context,
+                              phone: false,
+                              tablet: false,
+                              tabletLandscape: false,
+                            ))
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 20.0, 0.0, 0.0),
                                 child: wrapWithModel(
-                                  model: _model.settingsProfileFormModel,
+                                  model: _model.settingsSideMenuModel,
                                   updateCallback: () => safeSetState(() {}),
-                                  child: SettingsProfileFormWidget(),
+                                  child: SettingsSideMenuWidget(
+                                    onSelectSection: () async {
+                                      context.pushNamed(
+                                          SettingsPreferencesPageWidget
+                                              .routeName);
+                                    },
+                                  ),
+                                ),
+                              ),
+                            Expanded(
+                              child: Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 24.0, 0.0),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryBackground,
+                                  ),
+                                  child: wrapWithModel(
+                                    model: _model.settingsProfileFormModel,
+                                    updateCallback: () => safeSetState(() {}),
+                                    child: SettingsProfileFormWidget(),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),

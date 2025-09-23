@@ -85,21 +85,20 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
-      errorBuilder: (context, state) => appStateNotifier.loggedIn
-          ? DashboardHomeWidget()
-          : AuthenticationWidget(),
+      errorBuilder: (context, state) =>
+          appStateNotifier.loggedIn ? DashboardHomeWidget() : LoginPageWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) => appStateNotifier.loggedIn
               ? DashboardHomeWidget()
-              : AuthenticationWidget(),
+              : LoginPageWidget(),
           routes: [
             FFRoute(
-              name: AuthenticationWidget.routeName,
-              path: AuthenticationWidget.routePath,
-              builder: (context, params) => AuthenticationWidget(),
+              name: LoginPageWidget.routeName,
+              path: LoginPageWidget.routePath,
+              builder: (context, params) => LoginPageWidget(),
             ),
             FFRoute(
               name: DashboardHomeWidget.routeName,
@@ -129,6 +128,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             FFRoute(
               name: SettingsProfilePageWidget.routeName,
               path: SettingsProfilePageWidget.routePath,
+              requireAuth: true,
               builder: (context, params) => SettingsProfilePageWidget(),
             ),
             FFRoute(
@@ -312,7 +312,7 @@ class FFRoute {
 
           if (requireAuth && !appStateNotifier.loggedIn) {
             appStateNotifier.setRedirectLocationIfUnset(state.uri.toString());
-            return '/authentication';
+            return '/loginPage';
           }
           return null;
         },

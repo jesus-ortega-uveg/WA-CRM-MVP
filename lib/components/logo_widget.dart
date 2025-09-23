@@ -66,7 +66,7 @@ class _LogoWidgetState extends State<LogoWidget> {
                 },
                 child: Icon(
                   FFIcons.kchatCircle,
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Colors.white,
                   size: 24.0,
                 ),
               ),
@@ -74,7 +74,8 @@ class _LogoWidgetState extends State<LogoWidget> {
           ),
           Column(
             mainAxisSize: MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
                 FFLocalizations.of(context).getText(

@@ -144,15 +144,14 @@ bool _isSupportedLocale(Locale locale) {
 }
 
 final kTranslationsMap = <Map<String, Map<String, String>>>[
-  // Authentication
+  // LoginPage
   {
     'zjxh9nc0': {
       'es': 'Inicia sesión en tu cuenta',
       'en': 'Log in to your account',
     },
     'bijowjli': {
-      'es':
-          'Bienvenido de nuevo. Por favor ingresa tus credenciales de administrador.  ',
+      'es': 'Bienvenido de nuevo. Por favor ingresa tus credenciales.  ',
       'en': 'Welcome back. Please enter your administrator credentials.',
     },
     'xkdhc9fl': {
@@ -160,7 +159,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'E-mail',
     },
     'l6hwdxjk': {
-      'es': 'Ingresa tu email',
+      'es': 'Email',
       'en': 'Enter your email',
     },
     'ns3l9s5y': {
@@ -171,17 +170,21 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'es': '••••••••',
       'en': '••••••••',
     },
-    'atuegrkw': {
-      'es': 'Email is required.',
-      'en': 'Email is required.',
+    'q724i1xd': {
+      'es': 'El email es requerido',
+      'en': '',
+    },
+    'cdn3oaor': {
+      'es': 'Debes ingresar un email válido',
+      'en': '',
     },
     '6nv7a6kp': {
       'es': 'Please choose an option from the dropdown',
       'en': 'Please choose an option from the dropdown',
     },
-    'v9p0guu1': {
-      'es': 'Password is required.',
-      'en': 'Password is required.',
+    'ktjd62qw': {
+      'es': 'La contraseña es requerida',
+      'en': '',
     },
     'wj8m6m7g': {
       'es': 'Please choose an option from the dropdown',
@@ -629,6 +632,14 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'w0bvlx3e': {
       'es': 'Tema',
       'en': 'Issue',
+    },
+    '6w5ni40w': {
+      'es': 'Claro',
+      'en': '',
+    },
+    '3wennxxj': {
+      'es': 'Oscuro',
+      'en': '',
     },
     '6apf0srm': {
       'es': 'Respuesta automática',

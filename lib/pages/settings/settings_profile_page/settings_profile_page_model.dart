@@ -1,6 +1,6 @@
 import '/components/layout/settings_side_menu/settings_side_menu_widget.dart';
 import '/components/layout/side_bar/side_bar_widget.dart';
-import '/components/settings_profile_form_widget.dart';
+import '/components/settings/settings_profile_form/settings_profile_form_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';

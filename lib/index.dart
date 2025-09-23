@@ -1,6 +1,5 @@
 // Export pages
-export '/pages/authentication/authentication_widget.dart'
-    show AuthenticationWidget;
+export '/pages/login_page/login_page_widget.dart' show LoginPageWidget;
 export '/pages/dashboard/dashboard_home/dashboard_home_widget.dart'
     show DashboardHomeWidget;
 export '/pages/settings/settings_preferences_page/settings_preferences_page_widget.dart'
