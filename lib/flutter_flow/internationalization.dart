@@ -375,6 +375,149 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Home',
     },
   },
+  // ContactsPage
+  {
+    's8sajhhr': {
+      'es': 'Search contacts...',
+      'en': '',
+    },
+    'rjchkg9u': {
+      'es': 'AM',
+      'en': '',
+    },
+    'bdv8tgur': {
+      'es': 'Alice Martinez',
+      'en': '',
+    },
+    'w0bdkx5a': {
+      'es': '+1 (555) 123-4567',
+      'en': '',
+    },
+    'ckzfxwlw': {
+      'es': 'Hey! Are we still on for dinner tonight? I found this amazing...',
+      'en': '',
+    },
+    '9cbqdq2f': {
+      'es': '2:45 PM',
+      'en': '',
+    },
+    'vcd169y5': {
+      'es': '3',
+      'en': '',
+    },
+    'tu8ec03p': {
+      'es': 'BJ',
+      'en': '',
+    },
+    'h6m2ifwg': {
+      'es': 'Benjamin Johnson',
+      'en': '',
+    },
+    'jr97uv7e': {
+      'es': '+1 (555) 987-6543',
+      'en': '',
+    },
+    'vvxmeavb': {
+      'es': 'Thanks for the help with the project! Really appreciate it.',
+      'en': '',
+    },
+    'zcxmrixw': {
+      'es': '11:30 AM',
+      'en': '',
+    },
+    '8o7gwwwb': {
+      'es': 'CW',
+      'en': '',
+    },
+    'nex8uxgl': {
+      'es': 'Catherine Wilson',
+      'en': '',
+    },
+    'svy4eczq': {
+      'es': '+1 (555) 456-7890',
+      'en': '',
+    },
+    '46jf035q': {
+      'es': 'Can you send me the meeting notes from yesterday?',
+      'en': '',
+    },
+    'u5lml7e8': {
+      'es': 'Yesterday',
+      'en': '',
+    },
+    'tibj5ctd': {
+      'es': '1',
+      'en': '',
+    },
+    'zq9pnx0v': {
+      'es': 'DL',
+      'en': '',
+    },
+    '8ofetjn4': {
+      'es': 'David Lee',
+      'en': '',
+    },
+    '6gchtb8d': {
+      'es': '+1 (555) 321-0987',
+      'en': '',
+    },
+    '3xcuh4l2': {
+      'es': 'Perfect! See you at the coffee shop at 3 PM.',
+      'en': '',
+    },
+    'u6izv6v0': {
+      'es': 'Monday',
+      'en': '',
+    },
+    'gzeujtcr': {
+      'es': 'ES',
+      'en': '',
+    },
+    'dbtkch5q': {
+      'es': 'Emma Smith',
+      'en': '',
+    },
+    's13u3zi8': {
+      'es': '+1 (555) 654-3210',
+      'en': '',
+    },
+    'y4r1gdm7': {
+      'es': 'Happy birthday! Hope you have an amazing day!',
+      'en': '',
+    },
+    'j8zs38sk': {
+      'es': 'Sunday',
+      'en': '',
+    },
+    'yyj9dajv': {
+      'es': '5',
+      'en': '',
+    },
+    'jrma1opm': {
+      'es': 'MR',
+      'en': '',
+    },
+    'oxgwucrb': {
+      'es': 'Michael Rodriguez',
+      'en': '',
+    },
+    '7mgjcfr0': {
+      'es': '+1 (555) 789-0123',
+      'en': '',
+    },
+    '8lor29c0': {
+      'es': 'The game was incredible! Thanks for the tickets.',
+      'en': '',
+    },
+    'k9k6gdt4': {
+      'es': 'Friday',
+      'en': '',
+    },
+    '3zfuznyl': {
+      'es': 'Contacts',
+      'en': '',
+    },
+  },
   // RecentActivityCard
   {
     'oeji0fuv': {

@@ -13,3 +13,4 @@ export '/pages/settings/settings_notification_page/settings_notification_page_wi
     show SettingsNotificationPageWidget;
 export '/pages/settings/settings_database_page/settings_database_page_widget.dart'
     show SettingsDatabasePageWidget;
+export '/contacts_page/contacts_page_widget.dart' show ContactsPageWidget;

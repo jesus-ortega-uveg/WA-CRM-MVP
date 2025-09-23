@@ -140,6 +140,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               name: SettingsDatabasePageWidget.routeName,
               path: SettingsDatabasePageWidget.routePath,
               builder: (context, params) => SettingsDatabasePageWidget(),
+            ),
+            FFRoute(
+              name: ContactsPageWidget.routeName,
+              path: ContactsPageWidget.routePath,
+              builder: (context, params) => ContactsPageWidget(),
             )
           ].map((r) => r.toRoute(appStateNotifier)).toList(),
         ),
